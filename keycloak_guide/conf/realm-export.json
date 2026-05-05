@@ -1,0 +1,146 @@
+{
+  "realm": "vault",
+  "enabled": true,
+  "displayName": "Vault ACL Demo Realm",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "permanentLockout": false,
+  "maxFailureWaitSeconds": 900,
+  "minimumQuickLoginWaitSeconds": 60,
+  "waitIncrementSeconds": 60,
+  "quickLoginCheckMilliSeconds": 1000,
+  "maxDeltaTimeSeconds": 43200,
+  "failureFactor": 10,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "offlineSessionIdleTimeout": 2592000,
+  "roles": {
+    "realm": [
+      { "name": "vault-admin",  "description": "Полный доступ ко всему vault (соответствует policy role 'admin')" },
+      { "name": "vault-editor", "description": "Чтение и запись в большинстве папок (policy role 'editor')" },
+      { "name": "vault-viewer", "description": "Только чтение (policy role 'viewer')" },
+      { "name": "vault-hr",     "description": "Доступ к hr/** (policy role 'hr')" },
+      { "name": "vault-pm",     "description": "Менеджер проектов, доступ к projects/** (policy role 'project_manager')" }
+    ]
+  },
+  "groups": [
+    {
+      "name": "vault-admins",
+      "path": "/vault-admins",
+      "realmRoles": ["vault-admin"]
+    },
+    {
+      "name": "vault-editors",
+      "path": "/vault-editors",
+      "realmRoles": ["vault-editor"]
+    },
+    {
+      "name": "vault-viewers",
+      "path": "/vault-viewers",
+      "realmRoles": ["vault-viewer"]
+    }
+  ],
+  "users": [
+    {
+      "username": "alice",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Alice",
+      "lastName": "Admin",
+      "email": "alice@example.org",
+      "credentials": [
+        { "type": "password", "value": "alice-pass", "temporary": false }
+      ],
+      "realmRoles": ["vault-admin"],
+      "groups": ["/vault-admins"]
+    },
+    {
+      "username": "bob",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Bob",
+      "lastName": "Editor",
+      "email": "bob@example.org",
+      "credentials": [
+        { "type": "password", "value": "bob-pass", "temporary": false }
+      ],
+      "realmRoles": ["vault-editor"],
+      "groups": ["/vault-editors"]
+    },
+    {
+      "username": "dave",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Dave",
+      "lastName": "Viewer",
+      "email": "dave@example.org",
+      "credentials": [
+        { "type": "password", "value": "dave-pass", "temporary": false }
+      ],
+      "realmRoles": ["vault-viewer"],
+      "groups": ["/vault-viewers"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "vault-backend",
+      "name": "Vault Backend Service",
+      "description": "Серверная часть, проверяющая JWT от vault_acl",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "vault-backend-secret-change-me",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "authorizationServicesEnabled": false,
+      "implicitFlowEnabled": false,
+      "redirectUris": [
+        "http://localhost:5173/*",
+        "http://localhost:3000/*"
+      ],
+      "webOrigins": ["+"],
+      "attributes": {
+        "access.token.lifespan": "300",
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": [
+        "web-origins",
+        "profile",
+        "email",
+        "roles"
+      ],
+      "optionalClientScopes": [
+        "offline_access"
+      ]
+    },
+    {
+      "clientId": "vault-ui",
+      "name": "Vault Builder UI",
+      "description": "React SPA (dag_builder) — public client с PKCE",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5173/*"
+      ],
+      "webOrigins": [
+        "http://localhost:5173"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/*"
+      }
+    }
+  ]
+}
