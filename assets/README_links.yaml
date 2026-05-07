@@ -1,0 +1,12 @@
+- block_id: 1.6.1.1
+  order: 1
+  href: docs/general_architecture.md
+  text: Общая архитектура
+- block_id: 1.6.1.2
+  order: 1
+  href: docs/step_by_step_plan.md
+  text: Пошаговый план Obsidian Vault Core
+- block_id: 1.6.1.3
+  order: 1
+  href: old_code/
+  text: Старый код

@@ -1,0 +1,340 @@
+article_id: README
+parsed_at: '2026-05-06T14:34:29.326216+00:00'
+document:
+- id: '1'
+  type: header
+  level: 1
+  children:
+  - type: text
+    order: 1
+    text: Nothy/Habr — AI Agent Orchestrator
+- id: '1.1'
+  type: paragraph
+  children:
+  - type: text
+    order: 1
+    text: 'Монорепозиторий платформы '
+  - type: text
+    order: 2
+    text: Nothy
+    marks:
+    - bold
+  - type: text
+    order: 3
+    text: ': AI Agent Orchestrator поверх персонального защищённого Knowledge Graph.'
+- id: '1.2'
+  type: header
+  level: 2
+  children:
+  - type: text
+    order: 1
+    text: Архитектура
+- id: 1.2.1
+  type: paragraph
+  children:
+  - type: text
+    order: 1
+    text: Система состоит из независимых Python-модулей (
+  - type: text
+    order: 2
+    text: steps
+    marks:
+    - bold
+  - type: text
+    order: 3
+    text: '), которые собираются в графы исполнения через Dagster. Каждый step — самостоятельный
+      модуль с ясным контрактом (входы/выходы/конфигурация), который можно использовать:'
+- id: 1.2.2
+  type: list
+  items:
+    type: bullet_list
+    items:
+    - id: 1.2.2.1
+      paragraphs:
+      - - type: text
+          order: 1
+          text: напрямую как Python-пакет
+      lists: []
+    - id: 1.2.2.2
+      paragraphs:
+      - - type: text
+          order: 1
+          text: как step в dagster_dsl пайплайне
+      lists: []
+    - id: 1.2.2.3
+      paragraphs:
+      - - type: text
+          order: 1
+          text: как tool для LLM-агента (MCP / LangGraph)
+      lists: []
+    - id: 1.2.2.4
+      paragraphs:
+      - - type: text
+          order: 1
+          text: как Temporal activity
+      lists: []
+- id: 1.2.3
+  type: code
+  lang: ''
+  code: "Поток данных:\n\n  Sources → Steps (Dagster graph) → Stores (Neo4j, Qdrant,\
+    \ ...)\n                ↑\n          dagster_dsl (YAML/Python контракт)\n"
+- id: '1.3'
+  type: header
+  level: 2
+  children:
+  - type: text
+    order: 1
+    text: Модули
+- id: 1.3.1
+  type: paragraph
+  children:
+  - type: text
+    order: 1
+    text: '| Модуль | Назначение | Статус |'
+  - type: text
+    order: 2
+    text: '|--------|-----------|--------|'
+  - type: text
+    order: 3
+    text: '| '
+  - type: text
+    order: 4
+    text: common
+    marks:
+    - code
+    - code
+  - type: text
+    order: 5
+    text: ' | Общие контракты, модели, порты (ABC) для всех модулей | В разработке
+      |'
+  - type: text
+    order: 6
+    text: '| '
+  - type: text
+    order: 7
+    text: acl
+    marks:
+    - code
+    - code
+  - type: text
+    order: 8
+    text: ' | Контроль доступа: RBAC, glob-правила, гранты, ACL inheritance | В разработке
+      |'
+  - type: text
+    order: 9
+    text: '| '
+  - type: text
+    order: 10
+    text: vault_tools
+    marks:
+    - code
+    - code
+  - type: text
+    order: 11
+    text: ' | Работа с Obsidian Vault: парсинг, чтение, редактирование (policy-aware)
+      | В разработке |'
+  - type: text
+    order: 12
+    text: '| '
+  - type: text
+    order: 13
+    text: steps
+    marks:
+    - code
+    - code
+  - type: text
+    order: 14
+    text: ' | Реализации шагов пайплайна (parse, raptor, concepts, search, topics)
+      | В разработке |'
+  - type: text
+    order: 15
+    text: '| '
+  - type: text
+    order: 16
+    text: ui
+    marks:
+    - code
+    - code
+  - type: text
+    order: 17
+    text: ' | Web-интерфейс: DAG Builder + Knowledge Base (Next.js) | Не начат |'
+  - type: text
+    order: 18
+    text: '| '
+  - type: text
+    order: 19
+    text: infra
+    marks:
+    - code
+    - code
+  - type: text
+    order: 20
+    text: ' | Docker Compose конфигурации для запуска зависимостей | В разработке
+      |'
+- id: '1.4'
+  type: header
+  level: 2
+  children:
+  - type: text
+    order: 1
+    text: Step
+- id: 1.4.1
+  type: paragraph
+  children:
+  - type: text
+    order: 1
+    text: Step
+    marks:
+    - bold
+  - type: text
+    order: 2
+    text: ' — базовая единица расширяемости. Это Python-модуль, который:'
+- id: 1.4.2
+  type: list
+  items:
+    type: ordered_list
+    items:
+    - id: 1.4.2.1
+      paragraphs:
+      - - type: text
+          order: 1
+          text: Имеет Pydantic-схему конфигурации и выходных данных
+      lists: []
+    - id: 1.4.2.2
+      paragraphs:
+      - - type: text
+          order: 1
+          text: Может запускаться независимо через CLI
+      lists: []
+    - id: 1.4.2.3
+      paragraphs:
+      - - type: text
+          order: 1
+          text: Может быть подключён как шаг в dagster_dsl пайплайн
+      lists: []
+    - id: 1.4.2.4
+      paragraphs:
+      - - type: text
+          order: 1
+          text: Имеет явные входы/выходы, пригодные для типизированной передачи между
+            шагами
+      lists: []
+- id: 1.4.3
+  type: paragraph
+  children:
+  - type: text
+    order: 1
+    text: Каждый step регистрируется в dagster_dsl и становится доступен для сборки
+      пайплайнов — как через YAML, так и через Python DSL.
+- id: '1.5'
+  type: header
+  level: 2
+  children:
+  - type: text
+    order: 1
+    text: Принципы
+- id: 1.5.1
+  type: list
+  items:
+    type: bullet_list
+    items:
+    - id: 1.5.1.1
+      paragraphs:
+      - - type: text
+          order: 1
+          text: Pipeline YAML — центральный контракт
+          marks:
+          - bold
+        - type: text
+          order: 2
+          text: ' между UI, backend, Dagster, Temporal и Tool Registry'
+      lists: []
+    - id: 1.5.1.2
+      paragraphs:
+      - - type: text
+          order: 1
+          text: Module ≠ Dagster task
+          marks:
+          - bold
+        - type: text
+          order: 2
+          text: ' — модуль независим, Dagster step — адаптер'
+      lists: []
+    - id: 1.5.1.3
+      paragraphs:
+      - - type: text
+          order: 1
+          text: Производные данные наследуют права источников
+          marks:
+          - bold
+        - type: text
+          order: 2
+          text: ' — chunk/embedding/summary не виднее исходного файла'
+      lists: []
+    - id: 1.5.1.4
+      paragraphs:
+      - - type: text
+          order: 1
+          text: Порты, а не конкретные реализации
+          marks:
+          - bold
+        - type: text
+          order: 2
+          text: ' — ядро зависит от интерфейсов, адаптеры подключаются отдельно'
+      lists: []
+    - id: 1.5.1.5
+      paragraphs:
+      - - type: text
+          order: 1
+          text: RAG — модуль, не система
+          marks:
+          - bold
+        - type: text
+          order: 2
+          text: ' — knowledge pipeline один из многих, а не основа'
+      lists: []
+- id: '1.6'
+  type: header
+  level: 2
+  children:
+  - type: text
+    order: 1
+    text: Связанные документы
+- id: 1.6.1
+  type: list
+  items:
+    type: bullet_list
+    items:
+    - id: 1.6.1.1
+      paragraphs:
+      - - type: link
+          order: 1
+          href: docs/general_architecture.md
+          text: Общая архитектура
+        - type: text
+          order: 2
+          text: Общая архитектура
+      lists: []
+    - id: 1.6.1.2
+      paragraphs:
+      - - type: link
+          order: 1
+          href: docs/step_by_step_plan.md
+          text: Пошаговый план Obsidian Vault Core
+        - type: text
+          order: 2
+          text: Пошаговый план Obsidian Vault Core
+      lists: []
+    - id: 1.6.1.3
+      paragraphs:
+      - - type: link
+          order: 1
+          href: old_code/
+          text: Старый код
+        - type: text
+          order: 2
+          text: Старый код
+        - type: text
+          order: 3
+          text: ' — реализация предыдущей итерации для референса'
+      lists: []

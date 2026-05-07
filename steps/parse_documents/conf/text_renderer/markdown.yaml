@@ -1,0 +1,5 @@
+# Text Renderer: MarkdownTextRenderer
+# Renders structured block dicts back to Markdown text.
+# ──────────────────────────────────────────────────────────────
+
+_class_: steps.parse_documents.src.impl.text_renderer.MarkdownTextRenderer

@@ -1,0 +1,5 @@
+# Structurizer: ArticleStructurizer
+# HTML/Markdown → structured block dicts with hierarchical dotted IDs.
+# ──────────────────────────────────────────────────────────────
+
+_class_: steps.parse_documents.src.impl.structurizer.ArticleStructurizer

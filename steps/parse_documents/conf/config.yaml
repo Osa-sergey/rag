@@ -1,0 +1,24 @@
+# ===============================================================
+# parse_documents — Master Configuration
+# ===============================================================
+# Adapter configs are loaded via Hydra config groups.
+# Override adapter on CLI:
+#   python -m steps.parse_documents run structurizer=article
+#   python -m steps.parse_documents run text_renderer=markdown
+# ===============================================================
+
+defaults:
+  - structurizer@structurizer: article
+  - text_renderer@text_renderer: markdown
+  - _self_
+
+# ── Global parameters ──────────────────────────────────────────
+
+input_file: null
+input_format: auto        # auto | csv | md
+output_dir: parsed_yaml
+html_column: content_html
+assets_dir: assets
+
+log_level: INFO
+# log_file: logs/parse_documents.jsonl

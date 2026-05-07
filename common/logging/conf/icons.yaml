@@ -1,0 +1,19 @@
+# Stage icons for log_stage_banner().
+# Override in step config via: logging.icons.CHUNK = "🔧"
+# or programmatically: set_stage_icon("CHUNK", "🔧")
+
+PARSE: "📄"
+CHUNK: "✂️"
+EMBED: "🧩"
+CLUSTER: "🔗"
+SUMMARIZE: "📝"
+CONCEPT: "💡"
+KEYWORD: "🔑"
+STORE: "💾"
+SEARCH: "🔍"
+TOPIC: "🎯"
+VALIDATE: "✅"
+EXTRACT: "⛏️"
+REFINE: "🪄"
+BUILD: "🏗️"
+LOAD: "📤"
