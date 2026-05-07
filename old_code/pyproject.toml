@@ -53,7 +53,7 @@ dependencies = [
     "rich>=13.0.0",
     "structlog>=24.0.0",
     # Dagster orchestration
-    "dagster>=1.7.0",
+    "dagster>=1.13.1",
     "dagster-webserver>=1.7.0",
     # Temporal orchestration
     "temporalio>=1.7.0",
