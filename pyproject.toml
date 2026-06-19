@@ -11,7 +11,7 @@ dependencies = [
     "omegaconf>=2.3.0",
     # Validation & settings
     "pydantic>=2.0.0",
-    "pydantic-settings>=2.0.0",
+    "pydantic-settings>=2.14.2",
     # DI
     "dependency-injector>=4.41.0",
     # Logging & output
